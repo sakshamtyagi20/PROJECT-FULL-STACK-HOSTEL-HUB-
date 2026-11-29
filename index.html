@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>🏠 Hostel<span>Hub</span></h2>
+
+        <p class="label">MENU</p>
+
+        <button class="nav active" onclick="page('dashboard',this)">⌂ Dashboard</button>
+        <button class="nav" onclick="page('room',this)">▣ My Room</button>
+        <button class="nav" onclick="page('complaints',this)">⚒ Complaints</button>
+        <button class="nav" onclick="page('leave',this)">▤ Leave Requests</button>
+        <button class="nav" onclick="page('mess',this)">☕ Mess Menu</button>
+
+        <div class="user">
+            <div class="avatar">ST</div>
+            <div><b>Student</b><small>Hostel Resident</small></div>
+        </div>
+    </aside>
+
+    <main>
+
+        <header>
+            <div>
+                <h1 id="title">Dashboard</h1>
+                <p>Welcome back! Here's your hostel overview.</p>
+            </div>
+            <div class="top">
+                <span>🔔</span>
+                <span id="date"></span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="section">
+
+            <div class="welcome">
+                <div>
+                    <p>HOSTEL RESIDENT PORTAL</p>
+                    <h2>Your hostel life,<br>made simpler.</h2>
+                    <p>Manage your room, requests and daily activities.</p>
+                </div>
+                <div class="welcome-icon">🏢</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <p>ROOM NUMBER</p>
+                    <h2>204</h2>
+                    <span>Block A · 2nd Floor</span>
+                </div>
+
+                <div class="stat">
+                    <p>COMPLAINTS</p>
+                    <h2 id="cc">0</h2>
+                    <span>Submitted requests</span>
+                </div>
+
+                <div class="stat">
+                    <p>LEAVE REQUESTS</p>
+                    <h2 id="lc">0</h2>
+                    <span>Total applications</span>
+                </div>
+
+                <div class="stat">
+                    <p>ROOM OCCUPANCY</p>
+                    <h2>2/3</h2>
+                    <span>● 1 bed available</span>
+                </div>
+            </div>
+
+            <div class="grid">
+
+                <div class="box">
+                    <div class="heading">
+                        <h3>Quick Actions</h3>
+                        <span>Manage your stay</span>
+                    </div>
+
+                    <div class="quick">
+                        <button onclick="page('complaints')">🔧<span>Report an Issue</span>➜</button>
+                        <button onclick="page('leave')">📝<span>Apply for Leave</span>➜</button>
+                        <button onclick="page('mess')">🍽️<span>View Mess Menu</span>➜</button>
+                        <button onclick="page('room')">🛏️<span>Room Details</span>➜</button>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="heading">
+                        <h3>Hostel Information</h3>
+                        <span>Resident details</span>
+                    </div>
+
+                    <div class="info">
+                        <p>📍 <span>Hostel Block</span> <b>Block A</b></p>
+                        <p>🛏️ <span>Room Type</span> <b>Triple Sharing</b></p>
+                        <p>🕙 <span>Entry Time</span> <b>10:00 PM</b></p>
+                        <p>📶 <span>Wi-Fi</span> <b>Available</b></p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ROOM -->
+
+        <section id="room" class="section hidden">
+
+            <div class="box">
+                <h3>Room Details</h3>
+
+                <div class="stats">
+                    <div class="stat">
+                        <p>ROOM</p>
+                        <h2>204</h2>
+                    </div>
+                    <div class="stat">
+                        <p>BLOCK</p>
+                        <h2>A</h2>
+                    </div>
+                    <div class="stat">
+                        <p>FLOOR</p>
+                        <h2>02</h2>
+                    </div>
+                </div>
+
+                <h3>Facilities</h3>
+                <div class="facilities">
+                    <span>✓ Wi-Fi</span>
+                    <span>✓ Study Table</span>
+                    <span>✓ Cupboard</span>
+                    <span>✓ Attached Bathroom</span>
+                    <span>✓ Fan</span>
+                    <span>✓ 24/7 Water</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- COMPLAINTS -->
+
+        <section id="complaints" class="section hidden">
+
+            <div class="grid">
+
+                <div class="box">
+                    <h3>Submit a Complaint</h3>
+
+                    <form id="cf">
+                        <input id="ct" placeholder="Complaint title" required>
+
+                        <select id="cat" required>
+                            <option value="">Choose category</option>
+                            <option>Electricity</option>
+                            <option>Water</option>
+                            <option>Cleaning</option>
+                            <option>Internet</option>
+                            <option>Furniture</option>
+                        </select>
+
+                        <textarea id="cd" placeholder="Describe the problem..." required></textarea>
+
+                        <button class="submit">Submit Complaint →</button>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <h3>My Complaints</h3>
+                    <input id="search" placeholder="🔍 Search complaints">
+                    <div id="clist"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LEAVE -->
+
+        <section id="leave" class="section hidden">
+
+            <div class="grid">
+
+                <div class="box">
+                    <h3>Leave Application</h3>
+
+                    <form id="lf">
+                        <input id="reason" placeholder="Reason for leave" required>
+                        <label>Departure Date</label>
+                        <input id="start" type="date" required>
+                        <label>Return Date</label>
+                        <input id="end" type="date" required>
+                        <button class="submit">Submit Application →</button>
+                    </form>
+                </div>
+
+                <div class="box">
+                    <h3>My Applications</h3>
+                    <div id="llist"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MESS -->
+
+        <section id="mess" class="section hidden">
+
+            <div class="box">
+                <h3>Weekly Mess Menu 🍽️</h3>
+
+                <div class="menu">
+                    <div><b>MONDAY</b>
+                        <p>Dal · Rice · Roti · Paneer</p>
+                    </div>
+                    <div><b>TUESDAY</b>
+                        <p>Rajma · Rice · Roti · Salad</p>
+                    </div>
+                    <div><b>WEDNESDAY</b>
+                        <p>Chole · Rice · Roti · Curd</p>
+                    </div>
+                    <div><b>THURSDAY</b>
+                        <p>Dal Makhani · Rice · Roti</p>
+                    </div>
+                    <div><b>FRIDAY</b>
+                        <p>Mix Veg · Rice · Roti · Salad</p>
+                    </div>
+                    <div><b>SATURDAY</b>
+                        <p>Paneer · Pulao · Raita</p>
+                    </div>
+                    <div><b>SUNDAY</b>
+                        <p>Special Meal · Dessert</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
